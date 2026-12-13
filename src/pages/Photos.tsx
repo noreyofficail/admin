@@ -17,13 +17,13 @@ export function Photos() {
             <div className="photo__body">
               <ApiForm onSubmit={(fd) => api(`/v1/admin/photos/${p.id}`, { method: "PATCH", json: { alt: fd.get("alt") ?? "" } }).then(() => undefined)}>
                 <label className="field"><span>Description</span><textarea name="alt" defaultValue={p.alt} rows={2} maxLength={200} /></label>
-                <div className="row" style={{ justifyContent: "space-between" }}>
+                <div className="row row--between">
                   <Submit className="btn btn--sm">Save</Submit>
                   <span className="muted small">{p.width}×{p.height}</span>
                 </div>
               </ApiForm>
               <ApiForm confirm="Delete this photo for good?" onSubmit={() => api(`/v1/admin/photos/${p.id}`, { method: "DELETE" }).then(() => "Deleted.")}>
-                <button className="btn btn--danger btn--sm" type="submit" style={{ marginTop: 8 }}>Delete</button>
+                <button className="btn btn--danger btn--sm" type="submit">Delete</button>
               </ApiForm>
             </div>
           </div>

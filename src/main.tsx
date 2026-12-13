@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter/wght.css";
 import "./admin.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -202,7 +202,7 @@ function Field({ k, value, onChange, photos }: { k: string; value: Json; onChang
             <Group value={item} onChange={(nv) => onChange(value.map((x, j) => (j === i ? nv : x)))} photos={photos} />
           </div>
         ))}
-        {value.length > 0 && <button type="button" className="btn btn--light btn--sm" style={{ marginBottom: 12 }} onClick={() => onChange([...value, structuredClone(value[value.length - 1])])}>Add another</button>}
+        {value.length > 0 && <button type="button" className="btn btn--light btn--sm additem" onClick={() => onChange([...value, structuredClone(value[value.length - 1])])}>Add another</button>}
       </fieldset>
     );
   }

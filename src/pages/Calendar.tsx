@@ -4,6 +4,7 @@ import { api } from "../api";
 import type { calendarLoader } from "../loaders";
 import { STATUS_LABEL } from "../types";
 import { errorText } from "../format";
+import { Icon } from "../icons";
 import { ApiForm, Submit } from "../ui";
 
 const shiftMonth = (month: string, n: number) => {
@@ -38,10 +39,10 @@ export function Calendar() {
       <p className="sub">Confirmed weddings and blocked days are shown as booked on the website. New requests don&apos;t block a day until you confirm them.</p>
 
       <div className="card">
-        <div className="row" style={{ justifyContent: "space-between", marginBottom: 12 }}>
-          <Link className="btn btn--light btn--sm" to={`/calendar?m=${shiftMonth(month, -1)}`}>← Previous</Link>
-          <h2 style={{ margin: 0 }}>{title}</h2>
-          <Link className="btn btn--light btn--sm" to={`/calendar?m=${shiftMonth(month, 1)}`}>Next →</Link>
+        <div className="calhead">
+          <Link className="iconbtn" to={`/calendar?m=${shiftMonth(month, -1)}`} aria-label="Previous month"><Icon name="back" /></Link>
+          <h2>{title}</h2>
+          <Link className="iconbtn" to={`/calendar?m=${shiftMonth(month, 1)}`} aria-label="Next month"><Icon name="chevron" /></Link>
         </div>
         {unblockError && <p className="msg msg--err" role="alert">{unblockError}</p>}
         <div className="cal">
@@ -76,15 +77,15 @@ export function Calendar() {
         <h2>Block a day</h2>
         <p className="muted small">For days you can&apos;t work. Visitors see them as booked.</p>
         <ApiForm
-          className="row"
+          className="row blockform"
           onSubmit={async (fd) => {
             const day = String(fd.get("day") ?? "");
             await api("/v1/admin/blocked", { method: "POST", json: { day, reason: fd.get("reason") ?? "" } });
             return `${day} is blocked.`;
           }}
         >
-          <input type="date" name="day" min={today} required style={{ maxWidth: 200 }} aria-label="Day" />
-          <input type="text" name="reason" placeholder="Reason (only you see it)" maxLength={200} style={{ maxWidth: 320 }} aria-label="Reason" />
+          <input type="date" name="day" min={today} required aria-label="Day" />
+          <input type="text" name="reason" placeholder="Reason (only you see it)" maxLength={200} aria-label="Reason" />
           <Submit>Block day</Submit>
         </ApiForm>
       </div>

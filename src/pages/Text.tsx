@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from "react-router";
 import type { textLoader } from "../loaders";
+import { Icon } from "../icons";
 import { ContentEditor } from "../ui";
 
 // [key, name Yeron sees, what it is] in the order the sections appear on the home page.
@@ -26,17 +27,13 @@ export function TextIndex() {
     <>
       <h1>Site text</h1>
       <p className="sub">The words and photos on the website, in the order they appear on the home page (each part also has its own page), plus contact details and booking settings.</p>
-      <div className="card">
-        <table className="tbl">
-          <tbody>
-            {SECTIONS.map(([key, title, about]) => (
-              <tr key={key}>
-                <td className="nowrap"><Link to={`/text/${key}`}>{title}</Link></td>
-                <td className="muted">{about}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="group list">
+        {SECTIONS.map(([key, title, about]) => (
+          <Link className="row" key={key} to={`/text/${key}`}>
+            <span className="row__main"><b>{title}</b><span className="row__sub">{about}</span></span>
+            <span className="row__end"><Icon name="chevron" className="row__chev" /></span>
+          </Link>
+        ))}
       </div>
     </>
   );
@@ -47,7 +44,7 @@ export function TextEdit() {
   const section = SECTIONS.find(([k]) => k === key);
   return (
     <>
-      <p className="small"><Link to="/text">← Site text</Link></p>
+      <Link className="back" to="/text"><Icon name="back" />Site text</Link>
       <h1>{section?.[1] ?? key}</h1>
       {section && <p className="sub">{section[2]}</p>}
       {tokens && (

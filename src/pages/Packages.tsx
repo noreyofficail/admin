@@ -3,33 +3,33 @@ import { api } from "../api";
 import { env } from "../env";
 import type { packageLoader, packagesLoader } from "../loaders";
 import { birr } from "../format";
+import { Icon } from "../icons";
 import { ApiForm, PhotoPicker, Submit } from "../ui";
 
 export function Packages() {
   const pkgs = useLoaderData<typeof packagesLoader>();
   return (
     <>
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="titlebar">
         <div>
           <h1>Packages</h1>
           <p className="sub">Prices and what each package includes. The website fetches a change on its next visit and shows it from the visit after.</p>
         </div>
-        <Link className="btn btn--light" to="/packages/new">Add a package</Link>
+        <Link className="btn btn--light" to="/packages/new"><Icon name="plus" />Add</Link>
       </div>
-      <div className="card wide">
-        <table className="tbl">
-          <thead><tr><th>Package</th><th>Price</th><th>Includes</th><th>On the site</th></tr></thead>
-          <tbody>
-            {pkgs.map((p) => (
-              <tr key={p.id}>
-                <td><Link to={`/packages/${p.id}`}>{p.name}</Link>{p.isPick && <span className="badge badge--new" style={{ marginLeft: 8 }}>Most chosen</span>}</td>
-                <td className="nowrap">{birr(p.priceBirr)} birr</td>
-                <td className="muted">{p.includes}</td>
-                <td>{p.isActive ? "Shown" : <span className="muted">Hidden</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="group list">
+        {pkgs.map((p) => (
+          <Link className="row" key={p.id} to={`/packages/${p.id}`}>
+            <span className="row__main">
+              <b>{p.name}{p.isPick && <span className="badge badge--new">Most chosen</span>}{!p.isActive && <span className="badge badge--cancelled">Hidden</span>}</b>
+              <span className="row__sub">{p.includes}</span>
+            </span>
+            <span className="row__end">
+              <span className="row__value">{birr(p.priceBirr)} birr</span>
+              <Icon name="chevron" className="row__chev" />
+            </span>
+          </Link>
+        ))}
       </div>
     </>
   );
@@ -59,7 +59,7 @@ export function PackageEdit() {
 
   return (
     <>
-      <p className="small"><Link to="/packages">← All packages</Link></p>
+      <Link className="back" to="/packages"><Icon name="back" />Packages</Link>
       <h1>{p ? p.name : "Add a package"}</h1>
       <p className="sub">
         {p ? <a href={`${env.webUrl}/packages/${p.slug}`} target="_blank" rel="noopener">View its page</a> : "It appears on the website once saved, unless you untick “Show on the website”."}

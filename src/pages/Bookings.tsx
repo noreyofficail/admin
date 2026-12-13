@@ -1,6 +1,7 @@
 import { Link, useLoaderData } from "react-router";
 import { api } from "../api";
 import type { bookingLoader, bookingsLoader } from "../loaders";
+import { Icon } from "../icons";
 import { STATUS_LABEL, STATUSES, type BookingStatus } from "../types";
 import { addisTime, birr, longDate, whatsappDigits } from "../format";
 import { ApiForm, Submit } from "../ui";
@@ -19,39 +20,41 @@ export function Bookings() {
         <div className="stat"><b>{summary.nextWedding ? longDate(summary.nextWedding) : "—"}</b><span>Next wedding</span></div>
       </div>
 
-      <div className="tabs" role="navigation" aria-label="Filter by status">
+      <div className="seg" role="navigation" aria-label="Filter by status">
         <Link to="/" aria-current={!status ? "page" : undefined}>All</Link>
         {STATUSES.map((s) => (
           <Link key={s} to={`/?status=${s}`} aria-current={status === s ? "page" : undefined}>{STATUS_LABEL[s]}</Link>
         ))}
       </div>
 
-      <div className="card wide">
-        {bookings.length === 0 ? (
-          <p className="empty">No {status ? STATUS_LABEL[status].toLowerCase() + " " : ""}bookings yet. New requests from the website appear here.</p>
-        ) : (
-          <table className="tbl">
-            <thead>
-              <tr><th>Wedding</th><th>Name</th><th>Package</th><th>Status</th><th>Received</th><th>Alerts</th></tr>
-            </thead>
-            <tbody>
-              {bookings.map((b) => {
-                const failed = Object.entries(b.alerts).filter(([, v]) => v === "failed").map(([k]) => k);
-                return (
-                  <tr key={b.id}>
-                    <td className="nowrap"><Link to={`/bookings/${b.id}`}>{longDate(b.weddingDate)}</Link></td>
-                    <td><Link to={`/bookings/${b.id}`}>{b.name}</Link><br /><span className="muted small">{b.ref} · {b.role}</span></td>
-                    <td>{b.packageName ?? <span className="muted">Help me choose</span>}</td>
-                    <td><span className={`badge badge--${b.status}`}>{STATUS_LABEL[b.status]}</span></td>
-                    <td className="nowrap muted small">{addisTime(b.createdAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
-                    <td>{failed.length ? <span className="badge badge--failed">{failed.join(", ")} failed</span> : <span className="muted small">ok</span>}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-      </div>
+      {bookings.length === 0 ? (
+        <div className="group"><p className="empty">No {status ? STATUS_LABEL[status].toLowerCase() + " " : ""}bookings yet. New requests from the website appear here.</p></div>
+      ) : (
+        <div className="group list list--bookings">
+          <div className="list__head" aria-hidden="true"><span>Name</span><span>Wedding</span><span>Package</span><span>Received</span><span>Status</span></div>
+          {bookings.map((b) => {
+            const failed = Object.entries(b.alerts).filter(([, v]) => v === "failed").map(([k]) => k);
+            const flagged = b.adminNotes.startsWith("Possible spam");
+            return (
+              <Link className="row" key={b.id} to={`/bookings/${b.id}`}>
+                <span className="row__main">
+                  <b>{b.name}</b>
+                  <span className="row__sub">{b.ref} · {b.role}<span className="narrow"> · {longDate(b.weddingDate)}</span></span>
+                </span>
+                <span className="wide">{longDate(b.weddingDate)}</span>
+                <span className="wide">{b.packageName ?? <span className="muted">Help me choose</span>}</span>
+                <span className="wide muted">{addisTime(b.createdAt, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+                <span className="row__end">
+                  {flagged && <span className="badge badge--failed">Check</span>}
+                  {failed.length > 0 && <span className="badge badge--failed">{failed.join(", ")} failed</span>}
+                  <span className={`badge badge--${b.status}`}>{STATUS_LABEL[b.status]}</span>
+                  <Icon name="chevron" className="row__chev" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </>
   );
 }
@@ -75,23 +78,21 @@ export function BookingDetail() {
 
   return (
     <>
-      <p className="small"><Link to="/">← All bookings</Link></p>
+      <Link className="back" to="/"><Icon name="back" />Bookings</Link>
       <h1>{b.name}</h1>
       <p className="sub">{b.ref} · <span className={`badge badge--${b.status}`}>{STATUS_LABEL[b.status]}</span></p>
 
       <div className="grid2">
         <div className="card">
           <h2>Request</h2>
-          <table className="tbl">
-            <tbody>
-              {rows.map(([k, v]) => (
-                <tr key={k}><td className="muted small nowrap">{k}</td><td style={{ whiteSpace: "pre-wrap" }}>{v}</td></tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="row" style={{ marginTop: 14 }}>
-            <a className="btn btn--gold" href={`https://wa.me/${wa}?text=${encodeURIComponent(greeting)}`} target="_blank" rel="noopener">WhatsApp</a>
-            <a className="btn btn--light" href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}>Call</a>
+          <dl className="kv">
+            {rows.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+            ))}
+          </dl>
+          <div className="row actions">
+            <a className="btn btn--gold" href={`https://wa.me/${wa}?text=${encodeURIComponent(greeting)}`} target="_blank" rel="noopener"><Icon name="chat" />WhatsApp</a>
+            <a className="btn btn--light" href={`tel:${b.phone.replace(/[^\d+]/g, "")}`}><Icon name="phone" />Call</a>
           </div>
         </div>
 
