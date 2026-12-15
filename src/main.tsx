@@ -11,7 +11,6 @@ import { PackageEdit, Packages } from "./pages/Packages";
 import { Photos } from "./pages/Photos";
 import { Account, Login, NotFound, Panel, RouteError } from "./pages/Shell";
 import { TextEdit, TextIndex } from "./pages/Text";
-import { SvgDefs } from "./ui";
 
 const router = createBrowserRouter([
   { path: "/login", element: <Login /> },
@@ -47,7 +46,6 @@ if (!root) throw new Error("Missing #root element");
 
 createRoot(root).render(
   <StrictMode>
-    <SvgDefs />
     <RouterProvider router={router} />
   </StrictMode>,
 );

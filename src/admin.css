@@ -77,7 +77,6 @@ h3 { margin: 0 0 8px; font-size: var(--fs-body); font-weight: 600; }
   background: rgba(242, 242, 247, .78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
 }
 .appicon {
-  --mk-mic: #f5f0e6; --mk-gap: #1d1d1f;
   display: grid; place-items: center; width: 34px; height: 34px; padding: 5px; border-radius: 9px;
   background: linear-gradient(160deg, #2b2b2f, #121214); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .18);
 }
@@ -381,11 +380,6 @@ legend { float: left; width: 100%; padding: 0 0 12px; font-weight: 600; font-siz
 .login .btn { width: 100%; min-height: 50px; margin-top: 6px; font-size: 17px; border-radius: 14px; }
 
 /* ---------- logo mark (same drawing as the website) ---------- */
-.mk { display: block; width: 100%; height: 100%; overflow: visible; }
-.mk__head { fill: var(--mk-mic, #f5f0e6); }
-.mk__grille { stroke: var(--mk-gap, #000); stroke-width: 1.6; opacity: .4; }
-.mk__stand { fill: none; stroke: var(--mk-mic, #f5f0e6); stroke-width: 3; stroke-linecap: round; }
-.mk__ring, .mk__lock { fill: none; stroke: url(#gold); stroke-width: 6; }
-.mk__gap { fill: none; stroke: var(--mk-gap, #000); stroke-width: 11; }
+.mk { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

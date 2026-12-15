@@ -7,35 +7,8 @@ import type { Json, Photo } from "./types";
 /* ---------- logo ---------- */
 
 export function Mark() {
-  return (
-    <svg className="mk" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      <g className="mk__mic">
-        <rect className="mk__head" x="50" y="12" width="20" height="42" rx="10" />
-        <path className="mk__grille" d="M53.5 22h13M53.5 28h13M53.5 34h13M53.5 40h13" />
-        <path className="mk__stand" d="M60 93v13M50 107h20" />
-      </g>
-      <circle className="mk__ring mk__ring--a" cx="44" cy="70" r="26" pathLength={1} transform="rotate(-90 44 70)" />
-      <circle className="mk__ring mk__ring--b" cx="76" cy="70" r="26" pathLength={1} transform="rotate(-90 76 70)" />
-      <path className="mk__gap" d="M64.49 86.01A26 26 0 0 1 54.57 93.75" />
-      <path className="mk__lock" d="M64.49 86.01A26 26 0 0 1 54.57 93.75" />
-    </svg>
-  );
-}
-
-/** The gold gradient the logo's rings use, defined once per page. */
-export function SvgDefs() {
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="16" y1="40" x2="104" y2="100">
-          <stop offset="0" stopColor="#F6E7BE" />
-          <stop offset=".38" stopColor="#D6B06A" />
-          <stop offset=".68" stopColor="#A47A30" />
-          <stop offset="1" stopColor="#EBD08F" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
+  // Norey's logo mark, cut from Yeron's logo (public/brand); the ivory-mic one, for the dark app-icon tile
+  return <img className="mk" src="/brand/mark-on-dark.png" alt="" width={400} height={400} decoding="async" />;
 }
 
 /* ---------- forms ---------- */
@@ -166,9 +139,10 @@ const LABELS: Record<string, string> = {
   place: "City and country", dailyCapacity: "Weddings you can cover on one day", doneMessage: "Message after a request is sent",
   items: "Items", cards: "Cards", steps: "Steps", perks: "Points", photos: "Photos", episode: "Episode tile", clips: "Clips tile", sound: "Sound tile",
   gallery: "Gallery tile", drive: "Flash drive tile", shots: "Captions as the camera moves (four, in order)",
+  more: "Second paragraph", couple: "For the couple", guests: "For guests",
 };
 const human = (k: string) => LABELS[k] ?? k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
-const LONG = new Set(["quote", "body", "a", "note", "sub", "metaDescription", "doneMessage", "rest"]);
+const LONG = new Set(["quote", "body", "more", "a", "note", "sub", "metaDescription", "doneMessage", "rest"]);
 
 function Field({ k, value, onChange, photos }: { k: string; value: Json; onChange: (v: Json) => void; photos: Photo[] }) {
   if (k === "photo") return <PhotoPicker value={value as string | null} photos={photos} onChange={onChange} />;
